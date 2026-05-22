@@ -131,7 +131,7 @@ cps_clean <- cps_raw %>%
 cps_analysis <- cps_clean %>% filter(!is.na(wfh_any))
 
 #==============================================================================
-# ENHANCED DESCRIPTIVE STATISTICS
+# ENHANCED DESCRIPTIVE STATISTICS (by: D. Belyn)
 #==============================================================================
 # 1. WFH patterns by year and disability
 wfh_detailed <- cps_analysis %>%
@@ -186,7 +186,7 @@ wfh_distribution <- cps_analysis %>%
 print(wfh_distribution)
 
 #==============================================================================
-# THEME AND COLOR PALETTES
+# THEME AND COLOR PALETTES (by: A. Marrero)
 #==============================================================================
 palette_inclusive <- c(
   "With Disability" = "#7CC3A2",
@@ -226,7 +226,7 @@ theme_inclusive <- theme_minimal() +
 #==============================================================================
 
 #==============================================================================
-# VISUALIZATION 1: Employment Rate by Disability Status
+# VISUALIZATION 1: Employment Rate by Disability Status (by: A. Marrero)
 #==============================================================================
 # Calculate employment rates by year and disability
 emp_by_year_disability <- disability_emp %>%
@@ -277,7 +277,8 @@ ggsave(
 )
 
 #==============================================================================
-# VISUALIZATION 2: Employment Gap between Disabled and Non-Disabled Workers
+# VISUALIZATION 2: Employment Gap between Disabled and Non-Disabled Workers 
+# (by: L. Urwick)
 #==============================================================================
 april_lf_coef <- function(year_value){
   df_year <- cps_raw %>%
@@ -424,7 +425,7 @@ ggsave(
 )
 
 #==============================================================================
-# VISUALIZATION 3: WFH by Education Level
+# VISUALIZATION 3: WFH by Education Level (by: D. Belyn)
 #==============================================================================
 
 wfh_education <- cps_analysis %>%
@@ -470,7 +471,7 @@ p3 <- ggplot(wfh_education, aes(x = reorder(education, wfh_rate),
 print(p3)
 ggsave("wfh_by_education.png", p3, width = 8, height = 6, dpi = 300)
 #==============================================================================
-# VISUALIZATION 4: WFH by Age Group
+# VISUALIZATION 4: WFH by Age Group (by: D. Belyn)
 #==============================================================================
 
 wfh_age <- cps_analysis %>%
@@ -515,7 +516,7 @@ print(p4)
 ggsave("wfh_by_age.png", p4, width = 8, height = 6, dpi = 300)
 
 #==============================================================================
-# VISUALIZATION 5: WFH Rates Over Time (Multiple Metrics)
+# VISUALIZATION 5: WFH Rates Over Time (Multiple Metrics) (by: D. Belyn)
 #==============================================================================
 
 wfh_detailed <- cps_analysis %>%
@@ -584,7 +585,7 @@ print(p1)
 ggsave("wfh_patterns_over_time.png", p1, width = 8, height = 6, dpi = 300)
 
 #=============================================================================
-# TABLE: Regression of education and age
+# TABLE: Regression of education and age (by: A. Marrero)
 #=============================================================================
 
 logit_mod2 <- glm(employment ~ difficulty + education + age_group, 
